@@ -4,6 +4,7 @@ Static marketing site for Shufola Multi Products Ltd, a Bangladesh sesame oil ma
 
 ## Status
 - 2026-10-27: perf/a11y fix (branch `tg/fix-perf-a11y`): self-hosted fonts, responsive WebP+JPEG images, LCP preload, AA contrast, spec sheets page. Local Lighthouse mobile: perf 99, a11y 100, LCP 2.0 s, CLS 0 (was perf 69, a11y 90, LCP 8.8 s on shufola.org).
+- 2026-10-27 operator decisions: no web form (inquiries = mailto export@shufola.com with a product/quantity/port template; the old form faked success and sent nothing); expired Qingdao banner removed; seed purity shown as "99% Min" (source sheet says Max, corrected by Shufola).
 - Live theme: V1 Wabi-sabi (switched from V2 monochrome on 2026-04-23).
 - Served as a static site via GitHub Pages with a custom domain (see `CNAME`).
 

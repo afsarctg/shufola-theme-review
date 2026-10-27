@@ -44,7 +44,7 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 body {
   font-family: 'Karla', sans-serif;
@@ -55,7 +55,6 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   position: relative;
-  padding-top: 40px;
 }
 
 /* Organic grain — more visible, like handmade paper */
@@ -94,34 +93,10 @@ h1, h2, h3, h4 {
   line-height: 1.15;
 }
 
-/* ─── CONFERENCE BANNER ─── */
-.conf-banner {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 110;
-  background: var(--charcoal);
-  color: var(--ochre);
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px clamp(16px, 3vw, 48px);
-  font-family: 'Karla', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-align: center;
-  border-bottom: 1px solid var(--ochre-muted);
-}
-.conf-banner .conf-full { display: inline; }
-.conf-banner .conf-short { display: none; }
-.conf-banner strong { color: var(--linen); font-weight: 500; }
-.conf-banner .sep { color: var(--ochre); margin: 0 8px; }
-
 /* ─── NAV ─── shifted below banner */
 .nav {
   position: fixed;
-  top: 40px; left: 0; right: 0;
+  top: 0; left: 0; right: 0;
   z-index: 100;
   height: 64px;
   display: flex;
@@ -866,41 +841,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   line-height: 1.6;
 }
 
-.c-form { display: flex; flex-direction: column; gap: 20px; }
-
-.fr { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-
-.ff label {
-  display: block;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--earth-light);
-  margin-bottom: 8px;
-}
-
-.ff input, .ff select, .ff textarea {
-  width: 100%;
-  padding: 12px 0;
-  border: none;
-  border-bottom: 1px solid var(--clay-warm);
-  background: transparent;
-  font-family: 'Karla', sans-serif;
-  font-size: 14px;
-  color: var(--earth);
-  outline: none;
-  transition: border-color 0.3s;
-  border-radius: 0;
-  -webkit-appearance: none;
-}
-
-.ff input::placeholder, .ff textarea::placeholder { color: var(--earth-light); }
-.ff input:focus, .ff select:focus, .ff textarea:focus { border-color: var(--terracotta); }
-.ff textarea { min-height: 72px; resize: vertical; }
-.ff select { color: var(--earth-light); cursor: pointer; }
-.ff select option { background: var(--linen); color: var(--earth); }
-
+.c-mail { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.c-mail-lead { font-size: 15px; color: var(--earth-soft); line-height: 1.8; max-width: 420px; }
+.c-mail-note { font-size: 13px; color: var(--earth-muted); }
+.f-btn { display: inline-block; text-decoration: none; }
 .f-btn {
   align-self: flex-start;
   padding: 13px 44px;
@@ -1034,7 +978,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .ps { padding: 28px 0 !important; border-right: none !important; }
   .ps:not(:first-child) { padding-left: 0 !important; }
   .contact-grid { grid-template-columns: 1fr; gap: 48px; }
-  .fr { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-bottom { flex-direction: column; gap: 6px; text-align: center; }
   .dark-strip-inner { grid-template-columns: repeat(2, 1fr); }
@@ -1042,9 +985,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .hero-cta { flex-direction: column; align-items: flex-start; }
   .vid-frame { height: 200px; }
   .certs-inner { gap: 20px; }
-  .conf-banner .conf-full { display: none; }
-  .conf-banner .conf-short { display: inline; }
-  .conf-banner { font-size: 10.5px; padding: 10px 16px; letter-spacing: 0.1em; }
 }
 
 @media (max-width: 480px) {
@@ -1054,11 +994,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 </head>
 <body class="theme-v1">
 <a class="skip-link" href="#main">Skip to content</a>
-
-<div class="conf-banner" role="complementary" aria-label="China conference announcement">
-  <span class="conf-full">We're at the <strong>China International Sesame Conference 2026</strong><span class="sep">·</span>Booth <strong>A34</strong><span class="sep">·</span>Shangri-la Hotel, Qingdao<span class="sep">·</span>23–24 April 2026</span>
-  <span class="conf-short">Visit us at Qingdao 2026<span class="sep">·</span>Booth <strong>A34</strong></span>
-</div>
 
 <nav class="nav">
   <a href="#" class="nav-brand" aria-label="Shufola — home">
@@ -1382,13 +1317,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         <div class="cd"><div class="cd-label">Email</div><div class="cd-val"><a href="mailto:export@shufola.com" style="color:inherit">export@shufola.com</a></div></div>
       </div>
     </div>
-    <form action="#" class="c-form reveal" onsubmit="event.preventDefault(); this.querySelector('.f-btn').textContent = 'Thanks — we\'ll respond within 24h';">
-      <div class="fr"><div class="ff"><label for="f-name">Full Name</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div><div class="ff"><label for="f-company">Company</label><input id="f-company" name="company" type="text" placeholder="Company name"></div></div>
-      <div class="fr"><div class="ff"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="email@company.com" required></div><div class="ff"><label for="f-country">Country</label><input id="f-country" name="country" type="text" placeholder="Your country"></div></div>
-      <div class="ff"><label for="f-product">Product Interest</label><select id="f-product" name="product"><option value="">Select a product...</option><option>Crude Sesame Oil</option><option>Refined Sesame Oil</option><option>Brown Sesame Seeds (Double Skin)</option><option>Black Sesame Seeds (Double Skin)</option><option>Yellow Sesame Seeds (Double Skin)</option><option>White Mountain Seeds (Single Skin)</option><option>Black Mountain Seeds (Single Skin)</option></select></div>
-      <div class="ff"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="Volume, specifications, delivery terms..."></textarea></div>
-      <button class="f-btn" type="submit">Send Inquiry</button>
-    </form>
+    <div class="c-mail reveal">
+      <p class="c-mail-lead">Tell us the product, the quantity and the destination port.</p>
+      <a class="f-btn" href="mailto:export@shufola.com?subject=Shufola%20inquiry&amp;body=Product%3A%20%0D%0AQuantity%3A%20%0D%0ADestination%20port%3A%20%0D%0A">Email us</a>
+      <p class="c-mail-note">We reply by email.</p>
+    </div>
   </div>
 </div></section>
 </main>
