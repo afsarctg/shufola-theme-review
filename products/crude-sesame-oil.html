@@ -13,10 +13,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../content/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../content/assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../content/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../content/fonts.css">
+<link rel="preload" as="font" type="font/woff2" href="../content/fonts/karla-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../content/fonts/cormorant-latin.woff2" crossorigin>
 <style>
+@font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 300 500; font-display: swap; src: url(../content/fonts/cormorant-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant'; font-style: italic; font-weight: 300 500; font-display: swap; src: url(../content/fonts/cormorant-italic-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Karla'; font-style: normal; font-weight: 300 600; font-display: swap; src: url(../content/fonts/karla-latin.woff2) format('woff2'); }
 :root {
   --clay: #EDE4D3;
   --clay-deep: #DED2BC;
@@ -26,11 +28,11 @@
   --earth: #2A1E12;
   --earth-mid: #3D2E1C;
   --earth-soft: #5C4A32;
-  --earth-muted: #7A6B55;
-  --earth-light: #A0927A;
+  --earth-muted: #64553F;
+  --earth-light: #6C5D47;
   --earth-faint: #C4B8A2;
-  --terracotta: #A0664A;
-  --terracotta-deep: #8B5538;
+  --terracotta: #84503A;
+  --terracotta-deep: #6E4130;
   --terracotta-light: #B87A5C;
   --charcoal: #1E1710;
   --charcoal-warm: #2D2318;
@@ -106,7 +108,7 @@ h1, h2, h3, h4 {
 .conf-banner .conf-full { display: inline; }
 .conf-banner .conf-short { display: none; }
 .conf-banner strong { color: var(--linen); font-weight: 500; }
-.conf-banner .sep { color: var(--ochre-muted); margin: 0 8px; }
+.conf-banner .sep { color: var(--ochre); margin: 0 8px; }
 
 /* ─── NAV ─── shifted below banner */
 .nav {
@@ -294,7 +296,7 @@ h1, h2, h3, h4 {
   top: 96px;
 }
 
-.pd-spec h3 {
+.pd-spec h2 {
   font-size: 22px;
   font-weight: 400;
   margin-bottom: 24px;
@@ -536,25 +538,25 @@ h1, h2, h3, h4 {
 
 .f-desc {
   font-size: 13px;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.7);
   line-height: 1.8;
   max-width: 260px;
 }
 
-.footer-col h4 {
+.footer-col h2 {
   font-family: 'Karla', sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.7);
   margin-bottom: 18px;
 }
 
 .footer-col a {
   display: block;
   font-size: 13px;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.75);
   text-decoration: none;
   margin-bottom: 10px;
   transition: color 0.3s;
@@ -567,7 +569,7 @@ h1, h2, h3, h4 {
   justify-content: space-between;
   padding-top: 28px;
   font-size: 11px;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.65);
 }
 
 /* ANIMATION */
@@ -622,7 +624,7 @@ h1, h2, h3, h4 {
 
 <nav class="nav">
   <a href="../" class="nav-brand" aria-label="Shufola — home">
-    <img src="../content/assets/shufola-logo-200.webp" alt="" width="200" height="260" loading="eager" decoding="async">
+    <img src="../content/img/shufola-logo-h76.webp" alt="" width="54" height="76" decoding="async">
     <span>Shufola</span>
   </a>
   <ul class="nav-links">
@@ -653,8 +655,8 @@ h1, h2, h3, h4 {
     </div>
     <div class="pd-hero-img">
       <picture>
-        <source srcset="../content/assets/dsc01084.webp" type="image/webp">
-        <img src="../content/assets/dsc01084.webp" alt="Crude sesame oil flowing from the extraction taps at Shufola's Ullapara facility — amber oil, warm tungsten light">
+        <source type="image/webp" srcset="../content/img/crude-oil-extraction-taps-400.webp 400w, ../content/img/crude-oil-extraction-taps-800.webp 800w, ../content/img/crude-oil-extraction-taps-1200.webp 1200w" sizes="(max-width: 1024px) calc(100vw - 48px), 460px">
+        <img src="../content/img/crude-oil-extraction-taps-400.jpg" srcset="../content/img/crude-oil-extraction-taps-400.jpg 400w, ../content/img/crude-oil-extraction-taps-800.jpg 800w, ../content/img/crude-oil-extraction-taps-1200.jpg 1200w" sizes="(max-width: 1024px) calc(100vw - 48px), 460px" width="1200" height="800" fetchpriority="high" decoding="async" alt="Crude sesame oil flowing from the extraction taps at Shufola's Ullapara facility — amber oil, warm tungsten light">
       </picture>
     </div>
   </section>
@@ -666,12 +668,12 @@ h1, h2, h3, h4 {
       <p>We work in full container loads (FCL) with flexitank as standard; drums and IBC totes available for smaller orders. LC-negotiation and complete export documentation handled in-house.</p>
     </div>
     <aside class="pd-spec reveal">
-      <h3>Specification</h3>
+      <h2>Specification</h2>
       <dl>
-        <dt>Moisture</dt><dd>&le; 0.2%</dd>
-        <dt>FFA</dt><dd>&le; 5%</dd>
-        <dt>Color</dt><dd>Light (Lovibond readings on request)</dd>
-        <dt>Peroxide value</dt><dd>&le; 5</dd>
+        <dt>Moisture</dt><dd>0.2% Max</dd>
+        <dt>Free fatty acid</dt><dd>Min 3% &ndash; 5% Max</dd>
+        <dt>Color</dt><dd>Light</dd>
+        <dt>Peroxide value</dt><dd>5% Max</dd>
         <dt>Iodine value</dt><dd>104&ndash;120</dd>
         <dt>Packaging</dt><dd>Flexitank (22 MT) &middot; Steel drums (190 kg) &middot; IBC totes (1000 L)</dd>
         <dt>MOQ</dt><dd class="pd-spec-gap">Available on request</dd>
@@ -679,9 +681,8 @@ h1, h2, h3, h4 {
         <dt>Shelf life</dt><dd class="pd-spec-gap">Available on request</dd>
         <dt>Storage</dt><dd class="pd-spec-gap">Available on request</dd>
       </dl>
-      <a href="#" class="btn-spec-sheet" aria-disabled="true">
-        <span>Download spec sheet (PDF)</span>
-        <span class="btn-spec-sheet-note">Available on request</span>
+      <a href="specifications.html#crude-sesame-oil" class="btn-spec-sheet">
+        <span>All spec sheets</span>
       </a>
     </aside>
   </section>
@@ -689,10 +690,10 @@ h1, h2, h3, h4 {
   <section class="pd-inquiry" id="pd-inquiry">
     <h2>Request <em>a quote</em></h2>
     <form action="#" class="c-form reveal" onsubmit="event.preventDefault(); this.querySelector('.f-btn').textContent = 'Thanks — we\'ll respond within 24h';">
-      <div class="fr"><div class="ff"><label>Full Name</label><input type="text" placeholder="Your name" required></div><div class="ff"><label>Company</label><input type="text" placeholder="Company name"></div></div>
-      <div class="fr"><div class="ff"><label>Email</label><input type="email" placeholder="email@company.com" required></div><div class="ff"><label>Country</label><input type="text" placeholder="Your country"></div></div>
-      <div class="ff"><label>Product Interest</label><select><option value="crude-sesame-oil" selected>Crude Sesame Oil</option><option>Refined Sesame Oil</option><option>Brown Sesame Seeds</option><option>Black Sesame Seeds</option><option>Yellow Sesame Seeds</option><option>White Mountain Seeds</option><option>Black Mountain Seeds</option></select></div>
-      <div class="ff"><label>Message</label><textarea placeholder="Volume, specifications, delivery terms..."></textarea></div>
+      <div class="fr"><div class="ff"><label for="f-name">Full Name</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div><div class="ff"><label for="f-company">Company</label><input id="f-company" name="company" type="text" placeholder="Company name"></div></div>
+      <div class="fr"><div class="ff"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="email@company.com" required></div><div class="ff"><label for="f-country">Country</label><input id="f-country" name="country" type="text" placeholder="Your country"></div></div>
+      <div class="ff"><label for="f-product">Product Interest</label><select id="f-product" name="product"><option value="crude-sesame-oil" selected>Crude Sesame Oil</option><option>Refined Sesame Oil</option><option>Brown Sesame Seeds</option><option>Black Sesame Seeds</option><option>Yellow Sesame Seeds</option><option>White Mountain Seeds</option><option>Black Mountain Seeds</option></select></div>
+      <div class="ff"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="Volume, specifications, delivery terms..."></textarea></div>
       <button class="f-btn" type="submit">Send Inquiry</button>
     </form>
   </section>
@@ -722,10 +723,10 @@ h1, h2, h3, h4 {
 
 <footer class="footer"><div class="footer-inner">
   <div class="footer-grid">
-    <div><div class="f-brand"><img src="../content/assets/shufola-logo-400.webp" alt="Shufola Multi Products Ltd" width="400" height="520" loading="lazy" decoding="async"></div><p class="f-desc">Shufola Multi Products Ltd — Bangladesh's dedicated sesame oil manufacturer and exporter. Trusted by international buyers for consistent quality and reliable supply.</p></div>
-    <div class="footer-col"><h4>Oil Products</h4><a href="../#products">Crude Sesame Oil</a><a href="../#products">Refined Sesame Oil</a></div>
-    <div class="footer-col"><h4>Sesame Seeds</h4><a href="../#products">Brown Seeds</a><a href="../#products">Black Seeds</a><a href="../#products">Yellow Seeds</a><a href="../#products">Mountain Seeds</a></div>
-    <div class="footer-col"><h4>Company</h4><a href="../#about">About</a><a href="../#process">Process</a><a href="../#export">Export</a><a href="../#contact">Contact</a></div>
+    <div><div class="f-brand"><img src="../content/img/shufola-logo-h220.webp" alt="Shufola Multi Products Ltd" width="157" height="220" loading="lazy" decoding="async"></div><p class="f-desc">Shufola Multi Products Ltd — Bangladesh's dedicated sesame oil manufacturer and exporter. Trusted by international buyers for consistent quality and reliable supply.</p></div>
+    <div class="footer-col"><h2>Oil Products</h2><a href="../#products">Crude Sesame Oil</a><a href="../#products">Refined Sesame Oil</a></div>
+    <div class="footer-col"><h2>Sesame Seeds</h2><a href="../#products">Brown Seeds</a><a href="../#products">Black Seeds</a><a href="../#products">Yellow Seeds</a><a href="../#products">Mountain Seeds</a></div>
+    <div class="footer-col"><h2>Company</h2><a href="../#about">About</a><a href="../#process">Process</a><a href="../#export">Export</a><a href="../#contact">Contact</a></div>
   </div>
   <div class="footer-bottom"><span>&copy; 2026 Shufola Multi Products Ltd</span><span>Dhaka &middot; Chattogram &middot; Ullapara</span></div>
 </div></footer>

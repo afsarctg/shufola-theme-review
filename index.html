@@ -14,10 +14,14 @@
 <link rel="icon" type="image/png" sizes="32x32" href="content/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="content/assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="content/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="content/fonts.css">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="content/img/ullapara-storage-silos-480.webp 480w, content/img/ullapara-storage-silos-800.webp 800w, content/img/ullapara-storage-silos-1200.webp 1200w, content/img/ullapara-storage-silos-1600.webp 1600w" imagesizes="(max-width: 768px) calc(100vw - 48px), calc(100vw - 10vw)">
+<link rel="preload" as="font" type="font/woff2" href="content/fonts/karla-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="content/fonts/cormorant-latin.woff2" crossorigin>
 <style>
+/* Self-hosted (SIL OFL, from Google Fonts, latin subset, variable weight). Was a chained @import of 6 families. */
+@font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 300 500; font-display: swap; src: url(content/fonts/cormorant-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant'; font-style: italic; font-weight: 300 500; font-display: swap; src: url(content/fonts/cormorant-italic-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Karla'; font-style: normal; font-weight: 300 600; font-display: swap; src: url(content/fonts/karla-latin.woff2) format('woff2'); }
 :root {
   --clay: #EDE4D3;
   --clay-deep: #DED2BC;
@@ -27,11 +31,11 @@
   --earth: #2A1E12;
   --earth-mid: #3D2E1C;
   --earth-soft: #5C4A32;
-  --earth-muted: #7A6B55;
-  --earth-light: #A0927A;
+  --earth-muted: #64553F;
+  --earth-light: #6C5D47;
   --earth-faint: #C4B8A2;
-  --terracotta: #A0664A;
-  --terracotta-deep: #8B5538;
+  --terracotta: #84503A;
+  --terracotta-deep: #6E4130;
   --terracotta-light: #B87A5C;
   --charcoal: #1E1710;
   --charcoal-warm: #2D2318;
@@ -112,7 +116,7 @@ h1, h2, h3, h4 {
 .conf-banner .conf-full { display: inline; }
 .conf-banner .conf-short { display: none; }
 .conf-banner strong { color: var(--linen); font-weight: 500; }
-.conf-banner .sep { color: var(--ochre-muted); margin: 0 8px; }
+.conf-banner .sep { color: var(--ochre); margin: 0 8px; }
 
 /* ─── NAV ─── shifted below banner */
 .nav {
@@ -169,8 +173,25 @@ h1, h2, h3, h4 {
 .nav-links .cta { color: var(--terracotta); }
 .nav-links .cta:hover { color: var(--terracotta-deep); }
 
+.skip-link {
+  position: absolute;
+  left: 12px; top: -60px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--earth);
+  color: var(--clay);
+  font-size: 13px;
+}
+.skip-link:focus { top: 12px; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
 .menu-btn {
   display: none;
+  padding: 8px;
   background: none;
   border: none;
   cursor: pointer;
@@ -300,7 +321,7 @@ h1, h2, h3, h4 {
   font-style: italic;
   color: var(--linen);
   letter-spacing: 0.5px;
-  background: rgba(30, 23, 16, 0.42);
+  background: rgba(30, 23, 16, 0.72);
   padding: 6px 14px;
   backdrop-filter: blur(4px);
 }
@@ -336,7 +357,7 @@ h1, h2, h3, h4 {
 
 .ds-label {
   font-size: 11px;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.7);
   letter-spacing: 0.5px;
 }
 
@@ -394,7 +415,7 @@ h1, h2, h3, h4 {
   border-top: 1px solid var(--clay-warm);
 }
 
-.a-loc h4 {
+.a-loc h3 {
   font-size: 19px;
   font-weight: 400;
   margin-bottom: 4px;
@@ -492,6 +513,7 @@ h1, h2, h3, h4 {
 }
 
 .pr-img {
+  position: relative;
   width: 100%;
   height: 180px;
   background: var(--clay-deep);
@@ -510,11 +532,18 @@ h1, h2, h3, h4 {
   display: block;
 }
 
-.pr-img span {
+.pr-img picture, .facility-shot picture { display: block; width: 100%; height: 100%; }
+.pr-img-oil img { object-fit: contain; background: #EFE9E1; }
+
+.pr-img-cap {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 6px 12px;
   font-family: 'Cormorant', serif;
   font-size: 13px;
   font-style: italic;
-  color: var(--earth-light);
+  color: var(--linen);
+  background: rgba(30, 23, 16, 0.72);
 }
 
 .pr h3 {
@@ -556,10 +585,10 @@ h1, h2, h3, h4 {
 
 .pr-spec:hover { border-bottom-color: var(--terracotta); }
 
-.pr-spec[aria-disabled="true"] {
-  opacity: 0.5;
-  pointer-events: none;
-  cursor: not-allowed;
+.pr .pr-spec-none {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--earth-muted);
 }
 
 /* ─── VIDEO ─── */
@@ -643,7 +672,7 @@ h1, h2, h3, h4 {
   font-style: italic;
   color: var(--linen);
   letter-spacing: 0.5px;
-  background: rgba(30, 23, 16, 0.55);
+  background: rgba(30, 23, 16, 0.72);
   padding: 6px 14px;
   backdrop-filter: blur(4px);
   z-index: 2;
@@ -678,11 +707,11 @@ h1, h2, h3, h4 {
   font-family: 'Cormorant', serif;
   font-size: 28px;
   font-weight: 300;
-  color: var(--earth-faint);
+  color: var(--earth-light);
   margin-bottom: 20px;
 }
 
-.ps h4 {
+.ps h3 {
   font-size: 17px;
   font-weight: 400;
   margin-bottom: 8px;
@@ -725,7 +754,7 @@ h1, h2, h3, h4 {
   font-style: italic;
   font-size: 13px;
   color: var(--linen);
-  background: linear-gradient(to top, rgba(30,23,16,0.55), rgba(30,23,16,0));
+  background: linear-gradient(to top, rgba(30,23,16,0.82), rgba(30,23,16,0.35));
 }
 
 /* ─── EXPORT ─── */
@@ -745,7 +774,7 @@ h1, h2, h3, h4 {
 .ex:nth-child(odd) { padding-right: 40px; }
 .ex:nth-child(even) { padding-left: 40px; border-left: 1px solid var(--clay-warm); }
 
-.ex h4 {
+.ex h3 {
   font-size: 19px;
   font-weight: 400;
   margin-bottom: 8px;
@@ -775,7 +804,7 @@ h1, h2, h3, h4 {
 .cert-item {
   font-size: 12px;
   font-weight: 400;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.72);
   letter-spacing: 0.5px;
   display: flex;
   align-items: center;
@@ -919,25 +948,25 @@ h1, h2, h3, h4 {
 
 .f-desc {
   font-size: 13px;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.7);
   line-height: 1.8;
   max-width: 260px;
 }
 
-.footer-col h4 {
+.footer-col h2 {
   font-family: 'Karla', sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.7);
   margin-bottom: 18px;
 }
 
 .footer-col a {
   display: block;
   font-size: 13px;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.75);
   text-decoration: none;
   margin-bottom: 10px;
   transition: color 0.3s;
@@ -950,7 +979,7 @@ h1, h2, h3, h4 {
   justify-content: space-between;
   padding-top: 28px;
   font-size: 11px;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.65);
 }
 
 /* ─── ANIMATION ─── */
@@ -988,6 +1017,12 @@ h1, h2, h3, h4 {
 
 @media (max-width: 768px) {
   .nav-links { display: none; }
+  .nav-links.show {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
+    position: absolute; top: 64px; left: 0; right: 0;
+    padding: 20px 24px 24px; background: var(--clay); border-bottom: 1px solid var(--clay-warm);
+  }
+  .nav-links.show a { font-size: 14px; }
   .menu-btn { display: block; }
   .hero { padding: 116px 24px 60px; }
   .hero-img-wrap { margin: 0 24px; height: 240px; }
@@ -1018,6 +1053,7 @@ h1, h2, h3, h4 {
 </style>
 </head>
 <body class="theme-v1">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div class="conf-banner" role="complementary" aria-label="China conference announcement">
   <span class="conf-full">We're at the <strong>China International Sesame Conference 2026</strong><span class="sep">·</span>Booth <strong>A34</strong><span class="sep">·</span>Shangri-la Hotel, Qingdao<span class="sep">·</span>23–24 April 2026</span>
@@ -1026,19 +1062,20 @@ h1, h2, h3, h4 {
 
 <nav class="nav">
   <a href="#" class="nav-brand" aria-label="Shufola — home">
-    <img src="content/assets/shufola-logo-200.webp" alt="" width="200" height="260" loading="eager" decoding="async">
+    <img src="content/img/shufola-logo-h76.webp" alt="" width="54" height="76" decoding="async">
     <span>Shufola</span>
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#products">Products</a></li>
     <li><a href="#process">Process</a></li>
     <li><a href="#export">Export</a></li>
     <li><a href="#contact" class="cta">Inquire</a></li>
   </ul>
-  <button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" onclick="var l=document.getElementById('nav-links');this.setAttribute('aria-expanded', l.classList.toggle('show'))"><span></span><span></span><span></span></button>
 </nav>
 
+<main id="main">
 <section class="hero">
   <p class="hero-sub">Sesame Oil — Sirajgonj, Bangladesh</p>
   <h1>Pure sesame,<br><em>honestly made</em></h1>
@@ -1051,9 +1088,9 @@ h1, h2, h3, h4 {
 
 <div class="hero-img-wrap">
   <picture>
-    <source srcset="content/assets/p1455288.webp" type="image/webp">
-    <img class="hero-img" src="content/assets/p1455288.webp" alt="Shufola's storage silos at the Ullapara facility, Sirajgonj — overcast sky, tree framing">
-  </picture>
+          <source type="image/webp" srcset="content/img/ullapara-storage-silos-480.webp 480w, content/img/ullapara-storage-silos-800.webp 800w, content/img/ullapara-storage-silos-1200.webp 1200w, content/img/ullapara-storage-silos-1600.webp 1600w" sizes="(max-width: 768px) calc(100vw - 48px), calc(100vw - 10vw)">
+          <img class="hero-img" src="content/img/ullapara-storage-silos-480.jpg" srcset="content/img/ullapara-storage-silos-480.jpg 480w, content/img/ullapara-storage-silos-800.jpg 800w, content/img/ullapara-storage-silos-1200.jpg 1200w, content/img/ullapara-storage-silos-1600.jpg 1600w" sizes="(max-width: 768px) calc(100vw - 48px), calc(100vw - 10vw)" width="1600" height="902" fetchpriority="high" decoding="async" alt="Shufola's storage silos at the Ullapara facility, Sirajgonj — overcast sky, tree framing">
+        </picture>
   <span class="hero-img-caption">Factory photograph — Ullapara, Sirajgonj</span>
 </div>
 
@@ -1074,9 +1111,9 @@ h1, h2, h3, h4 {
       <p>Every batch is SGS-tested. Every shipment is fully documented. Every buyer gets a focused, expert partner.</p>
     </div>
     <div class="about-locations reveal">
-      <div class="a-loc"><h4>Head Office — Dhaka</h4><p>Commercial operations, buyer relations, export management</p></div>
-      <div class="a-loc"><h4>Port Office — Chattogram</h4><p>Shipping coordination, C&amp;F liaison, documentation</p></div>
-      <div class="a-loc"><h4>Factory — Ullapara</h4><p>Oil crushing facility, seed processing, cleaning, drying, and quality laboratory</p></div>
+      <div class="a-loc"><h3>Head Office — Dhaka</h3><p>Commercial operations, buyer relations, export management</p></div>
+      <div class="a-loc"><h3>Port Office — Chattogram</h3><p>Shipping coordination, C&amp;F liaison, documentation</p></div>
+      <div class="a-loc"><h3>Factory — Ullapara</h3><p>Oil crushing facility, seed processing, cleaning, drying, and quality laboratory</p></div>
     </div>
   </div>
 </section>
@@ -1131,8 +1168,8 @@ h1, h2, h3, h4 {
       <p class="pr-num">01</p>
       <div class="pr-img">
         <picture>
-          <source srcset="content/assets/dsc01084.webp" type="image/webp">
-          <img src="content/assets/dsc01084.webp" alt="Amber crude sesame oil streaming from extraction taps at the Ullapara crushing line">
+          <source type="image/webp" srcset="content/img/crude-oil-extraction-taps-400.webp 400w, content/img/crude-oil-extraction-taps-800.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px">
+          <img src="content/img/crude-oil-extraction-taps-400.jpg" srcset="content/img/crude-oil-extraction-taps-400.jpg 400w, content/img/crude-oil-extraction-taps-800.jpg 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px" width="800" height="533" loading="lazy" decoding="async" alt="Amber crude sesame oil streaming from extraction taps at the Ullapara crushing line">
         </picture>
       </div>
       <h3>Crude Sesame Oil</h3>
@@ -1142,66 +1179,83 @@ h1, h2, h3, h4 {
     </div>
     <div class="pr reveal">
       <p class="pr-num">02</p>
-      <div class="pr-img"><span>Product photograph</span></div>
+      <div class="pr-img pr-img-oil">
+        <picture>
+          <source type="image/webp" srcset="content/img/refined-sesame-oil-bottle-400.webp 400w, content/img/refined-sesame-oil-bottle-770.webp 770w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px">
+          <img src="content/img/refined-sesame-oil-bottle-400.jpg" srcset="content/img/refined-sesame-oil-bottle-400.jpg 400w, content/img/refined-sesame-oil-bottle-770.jpg 770w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px" width="770" height="1021" loading="lazy" decoding="async" alt="Sample bottle of Shufola refined sesame oil, pale golden and clear, labelled Refined Sesame Oil">
+        </picture>
+      </div>
       <h3>Refined Sesame Oil</h3>
       <p>Crystal-clear with a light, clean taste. Suitable for cooking, food processing, and consumer-grade products.</p>
       <div class="pr-tags"><span class="pr-tag">Food Grade</span><span class="pr-tag">Light Color</span><span class="pr-tag">Neutral Taste</span></div>
-      <a href="#" aria-disabled="true" class="pr-spec">Spec sheet &rarr;</a>
+      <a href="products/specifications.html#refined-sesame-oil" class="pr-spec">Spec sheet &rarr;</a>
     </div>
     <div class="pr reveal">
       <p class="pr-num">03</p>
       <div class="pr-img">
         <picture>
-          <source srcset="content/assets/dsc00602.webp" type="image/webp">
-          <img src="content/assets/dsc00602.webp" alt="Metal scoop resting on a bed of brown sesame seeds spread across the drying floor">
+          <source type="image/webp" srcset="content/img/brown-seeds-drying-floor-400.webp 400w, content/img/brown-seeds-drying-floor-800.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px">
+          <img src="content/img/brown-seeds-drying-floor-400.jpg" srcset="content/img/brown-seeds-drying-floor-400.jpg 400w, content/img/brown-seeds-drying-floor-800.jpg 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px" width="800" height="533" loading="lazy" decoding="async" alt="Metal scoop resting on a bed of brown sesame seeds spread across the drying floor">
         </picture>
       </div>
       <h3>Brown Sesame Seeds</h3>
       <p>Double-skin variety. Cleaned and dried to optimal moisture levels. Versatile for oil extraction, bakery, and confectionery applications.</p>
       <div class="pr-tags"><span class="pr-tag">Double Skin</span><span class="pr-tag">Cleaned &amp; Dried</span><span class="pr-tag">Export Ready</span></div>
-      <a href="#" aria-disabled="true" class="pr-spec">Spec sheet &rarr;</a>
+      <a href="products/specifications.html#brown-sesame-seeds" class="pr-spec">Spec sheet &rarr;</a>
     </div>
     <div class="pr reveal">
       <p class="pr-num">04</p>
       <div class="pr-img">
         <picture>
-          <source srcset="content/assets/black-sesame-seeds-double-skin.webp" type="image/webp">
-          <img src="content/assets/black-sesame-seeds-double-skin.webp" alt="Macro view of double-skin black sesame seeds, uniform grade">
+          <source type="image/webp" srcset="content/img/black-sesame-seeds-double-skin-400.webp 400w, content/img/black-sesame-seeds-double-skin-800.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px">
+          <img src="content/img/black-sesame-seeds-double-skin-400.jpg" srcset="content/img/black-sesame-seeds-double-skin-400.jpg 400w, content/img/black-sesame-seeds-double-skin-800.jpg 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px" width="800" height="533" loading="lazy" decoding="async" alt="Macro view of double-skin black sesame seeds, uniform grade">
         </picture>
       </div>
       <h3>Black Sesame Seeds</h3>
       <p>Double-skin variety. Cleaned and dried to preserve quality and shelf life. Rich in nutrients, prized in East Asian cuisines and health food markets.</p>
       <div class="pr-tags"><span class="pr-tag">Double Skin</span><span class="pr-tag">Cleaned &amp; Dried</span><span class="pr-tag">High Nutrition</span></div>
-      <a href="#" aria-disabled="true" class="pr-spec">Spec sheet &rarr;</a>
+      <p class="pr-spec-none">Specification on request</p>
     </div>
     <div class="pr reveal">
       <p class="pr-num">05</p>
-      <div class="pr-img"><span>Product photograph</span></div>
+      <div class="pr-img">
+        <picture>
+          <source type="image/webp" srcset="content/img/seed-bagging-jute-sack-400.webp 400w, content/img/seed-bagging-jute-sack-800.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px">
+          <img src="content/img/seed-bagging-jute-sack-400.jpg" srcset="content/img/seed-bagging-jute-sack-400.jpg 400w, content/img/seed-bagging-jute-sack-800.jpg 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px" width="800" height="533" loading="lazy" decoding="async" alt="Two workers scooping sesame seeds into a jute sack for shipment at the Ullapara facility">
+        </picture>
+        <span class="pr-img-cap">Bagging for export — Ullapara</span>
+      </div>
       <h3>Yellow Sesame Seeds</h3>
       <p>Double-skin variety. Cleaned and dried for uniform quality. Mild flavor profile suited for bakery, confectionery, and tahini production.</p>
       <div class="pr-tags"><span class="pr-tag">Double Skin</span><span class="pr-tag">Cleaned &amp; Dried</span><span class="pr-tag">Mild Flavor</span></div>
-      <a href="#" aria-disabled="true" class="pr-spec">Spec sheet &rarr;</a>
+      <p class="pr-spec-none">Specification on request</p>
     </div>
     <div class="pr reveal">
       <p class="pr-num">06</p>
       <div class="pr-img">
         <picture>
-          <source srcset="content/assets/white-sesame-seeds-single-skin.webp" type="image/webp">
-          <img src="content/assets/white-sesame-seeds-single-skin.webp" alt="Conical pile of husked single-skin white sesame seeds, soft daylight on white">
+          <source type="image/webp" srcset="content/img/white-sesame-seeds-single-skin-400.webp 400w, content/img/white-sesame-seeds-single-skin-800.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px">
+          <img src="content/img/white-sesame-seeds-single-skin-400.jpg" srcset="content/img/white-sesame-seeds-single-skin-400.jpg 400w, content/img/white-sesame-seeds-single-skin-800.jpg 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px" width="800" height="533" loading="lazy" decoding="async" alt="Conical pile of husked single-skin white sesame seeds, soft daylight on white">
         </picture>
       </div>
       <h3>White Mountain Seeds</h3>
       <p>Single-skin variety sourced from highland regions. Cleaned and dried. Smooth texture with a delicate nutty flavor for premium food applications.</p>
       <div class="pr-tags"><span class="pr-tag">Single Skin</span><span class="pr-tag">Cleaned &amp; Dried</span><span class="pr-tag">Premium</span></div>
-      <a href="#" aria-disabled="true" class="pr-spec">Spec sheet &rarr;</a>
+      <a href="products/specifications.html#white-sesame-seeds" class="pr-spec">Spec sheet &rarr;</a>
     </div>
     <div class="pr reveal">
       <p class="pr-num">07</p>
-      <div class="pr-img"><span>Product photograph</span></div>
+      <div class="pr-img">
+        <picture>
+          <source type="image/webp" srcset="content/img/seed-sieve-operator-400.webp 400w, content/img/seed-sieve-operator-800.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px">
+          <img src="content/img/seed-sieve-operator-400.jpg" srcset="content/img/seed-sieve-operator-400.jpg 400w, content/img/seed-sieve-operator-800.jpg 800w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 45vw, 330px" width="800" height="533" loading="lazy" decoding="async" alt="Operator in hard hat and mask running the vibratory seed sieve on the Ullapara cleaning line">
+        </picture>
+        <span class="pr-img-cap">Seed cleaning line — Ullapara</span>
+      </div>
       <h3>Black Mountain Seeds</h3>
       <p>Single-skin variety from highland cultivation. Cleaned and dried. Distinctive flavor for specialty and traditional food products.</p>
       <div class="pr-tags"><span class="pr-tag">Single Skin</span><span class="pr-tag">Cleaned &amp; Dried</span><span class="pr-tag">Specialty</span></div>
-      <a href="#" aria-disabled="true" class="pr-spec">Spec sheet &rarr;</a>
+      <p class="pr-spec-none">Specification on request</p>
     </div>
   </div>
 </div></section>
@@ -1210,8 +1264,11 @@ h1, h2, h3, h4 {
   <p class="sec-label reveal">Facility Tour</p>
   <h2 class="reveal">From source <em>to export</em></h2>
   <div class="vid-frame reveal" data-yt="VrTpPwfgUlw">
-    <button type="button" class="vid-lite" aria-label="Play facility tour video" onclick="(function(b){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/VrTpPwfgUlw?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title='Shufola facility tour';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;b.parentNode.replaceChild(f,b);})(this)">
-      <img src="https://i.ytimg.com/vi/VrTpPwfgUlw/maxresdefault.jpg" alt="Inside the Shufola sesame oil facility — Ullapara, Sirajgonj" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/VrTpPwfgUlw/hqdefault.jpg';">
+    <button type="button" class="vid-lite" aria-label="Play video: Facility tour — Ullapara, Sirajgonj" onclick="(function(b){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/VrTpPwfgUlw?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title='Shufola facility tour';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;b.parentNode.replaceChild(f,b);})(this)">
+      <picture>
+      <source type="image/webp" srcset="content/img/facility-tour-poster-480.webp 480w, content/img/facility-tour-poster-960.webp 960w" sizes="(max-width: 1060px) calc(100vw - 48px), 960px">
+      <img src="content/img/facility-tour-poster-480.jpg" srcset="content/img/facility-tour-poster-480.jpg 480w, content/img/facility-tour-poster-960.jpg 960w" sizes="(max-width: 1060px) calc(100vw - 48px), 960px" width="960" height="540" loading="lazy" decoding="async" alt="Inside the Shufola sesame oil facility — Ullapara, Sirajgonj">
+      </picture>
       <span class="vid-lite-tri" aria-hidden="true"></span>
       <span class="vid-lite-cap">Facility tour — Ullapara, Sirajgonj</span>
     </button>
@@ -1222,32 +1279,32 @@ h1, h2, h3, h4 {
   <p class="sec-label reveal">Manufacturing</p>
   <h2 class="reveal">Five stages,<br><em>full traceability</em></h2>
   <div class="proc-steps">
-    <div class="ps reveal"><div class="ps-num">01</div><h4>Seed Sourcing</h4><p>Selected from trusted farms across the Sirajgonj sesame belt for premium raw material quality.</p></div>
-    <div class="ps reveal"><div class="ps-num">02</div><h4>Cleaning &amp; Drying</h4><p>Multi-stage mechanical cleaning followed by drying to optimal moisture levels for quality preservation.</p></div>
-    <div class="ps reveal"><div class="ps-num">03</div><h4>Oil Crushing</h4><p>Selected seeds crushed to extract crude sesame oil, preserving natural aroma and nutrients.</p></div>
-    <div class="ps reveal"><div class="ps-num">04</div><h4>Quality Testing</h4><p>SGS-certified laboratory testing for acidity, moisture, color, and purity.</p></div>
-    <div class="ps reveal"><div class="ps-num">05</div><h4>Pack &amp; Ship</h4><p>Packed in flexitank, drums, or PP oven bags. Full export documentation from LC to Bill of Lading.</p></div>
+    <div class="ps reveal"><div class="ps-num">01</div><h3>Seed Sourcing</h3><p>Selected from trusted farms across the Sirajgonj sesame belt for premium raw material quality.</p></div>
+    <div class="ps reveal"><div class="ps-num">02</div><h3>Cleaning &amp; Drying</h3><p>Multi-stage mechanical cleaning followed by drying to optimal moisture levels for quality preservation.</p></div>
+    <div class="ps reveal"><div class="ps-num">03</div><h3>Oil Crushing</h3><p>Selected seeds crushed to extract crude sesame oil, preserving natural aroma and nutrients.</p></div>
+    <div class="ps reveal"><div class="ps-num">04</div><h3>Quality Testing</h3><p>SGS-certified laboratory testing for acidity, moisture, color, and purity.</p></div>
+    <div class="ps reveal"><div class="ps-num">05</div><h3>Pack &amp; Ship</h3><p>Packed in flexitank, drums, or PP oven bags. Full export documentation from LC to Bill of Lading.</p></div>
   </div>
 
-  <div class="facility-strip reveal" aria-label="Inside the Ullapara facility">
+  <div class="facility-strip reveal" role="group" aria-label="Inside the Ullapara facility">
     <figure class="facility-shot">
       <picture>
-        <source srcset="content/assets/dsc01412.webp" type="image/webp">
-        <img src="content/assets/dsc01412.webp" alt="Bühler seed-cleaning machine on the raised catwalk at Shufola's Ullapara facility">
+        <source type="image/webp" srcset="content/img/seed-cleaning-machine-400.webp 400w, content/img/seed-cleaning-machine-800.webp 800w" sizes="(max-width: 1024px) calc(100vw - 48px), 330px">
+        <img src="content/img/seed-cleaning-machine-400.jpg" srcset="content/img/seed-cleaning-machine-400.jpg 400w, content/img/seed-cleaning-machine-800.jpg 800w" sizes="(max-width: 1024px) calc(100vw - 48px), 330px" width="800" height="533" loading="lazy" decoding="async" alt="Bühler seed-cleaning machine on the raised catwalk at Shufola's Ullapara facility">
       </picture>
       <figcaption>Cleaning line — Ullapara</figcaption>
     </figure>
     <figure class="facility-shot">
       <picture>
-        <source srcset="content/assets/dsc00904.webp" type="image/webp">
-        <img src="content/assets/dsc00904.webp" alt="Chaff lifting off a hopper of brown sesame seeds during sieving">
+        <source type="image/webp" srcset="content/img/seed-sieving-chaff-400.webp 400w, content/img/seed-sieving-chaff-800.webp 800w" sizes="(max-width: 1024px) calc(100vw - 48px), 330px">
+        <img src="content/img/seed-sieving-chaff-400.jpg" srcset="content/img/seed-sieving-chaff-400.jpg 400w, content/img/seed-sieving-chaff-800.jpg 800w" sizes="(max-width: 1024px) calc(100vw - 48px), 330px" width="800" height="533" loading="lazy" decoding="async" alt="Chaff lifting off a hopper of brown sesame seeds during sieving">
       </picture>
       <figcaption>Sieving &amp; chaff separation</figcaption>
     </figure>
     <figure class="facility-shot">
       <picture>
-        <source srcset="content/assets/dsc01216.webp" type="image/webp">
-        <img src="content/assets/dsc01216.webp" alt="Shufola QC technician running a titration at the in-house quality laboratory">
+        <source type="image/webp" srcset="content/img/qc-lab-titration-400.webp 400w, content/img/qc-lab-titration-800.webp 800w" sizes="(max-width: 1024px) calc(100vw - 48px), 330px">
+        <img src="content/img/qc-lab-titration-400.jpg" srcset="content/img/qc-lab-titration-400.jpg 400w, content/img/qc-lab-titration-800.jpg 800w" sizes="(max-width: 1024px) calc(100vw - 48px), 330px" width="800" height="533" loading="lazy" decoding="async" alt="Shufola QC technician running a titration at the in-house quality laboratory">
       </picture>
       <figcaption>QC laboratory — every batch</figcaption>
     </figure>
@@ -1258,12 +1315,12 @@ h1, h2, h3, h4 {
   <p class="sec-label reveal">Export</p>
   <h2 class="reveal">Built for<br><em>international trade</em></h2>
   <div class="exp-grid">
-    <div class="ex reveal"><h4>Documentation</h4><p>Bill of Lading, Certificate of Origin, Phytosanitary, Health Certificate, and all LC-required documents prepared in-house.</p></div>
-    <div class="ex reveal"><h4>Shipping</h4><p>Partnerships with major shipping lines. Flexitank for oil, standard containers for seeds. Direct access to Chattogram port.</p></div>
-    <div class="ex reveal"><h4>Banking &amp; LC</h4><p>Established banking relationships. Expert LC negotiation, amendment handling, and compliance documentation.</p></div>
-    <div class="ex reveal"><h4>Quality Assurance</h4><p>Every shipment tested by SGS Bangladesh. Full compliance with buyer specifications and food safety standards.</p></div>
-    <div class="ex reveal"><h4>Flexible Packaging</h4><p>Flexitank, drums, and PP oven bags. Private labeling and custom packaging available on request.</p></div>
-    <div class="ex reveal"><h4>End-to-End Service</h4><p>From proforma invoice to final shipment — C&amp;F coordination, freight booking, and regulatory compliance.</p></div>
+    <div class="ex reveal"><h3>Documentation</h3><p>Bill of Lading, Certificate of Origin, Phytosanitary, Health Certificate, and all LC-required documents prepared in-house.</p></div>
+    <div class="ex reveal"><h3>Shipping</h3><p>Partnerships with major shipping lines. Flexitank for oil, standard containers for seeds. Direct access to Chattogram port.</p></div>
+    <div class="ex reveal"><h3>Banking &amp; LC</h3><p>Established banking relationships. Expert LC negotiation, amendment handling, and compliance documentation.</p></div>
+    <div class="ex reveal"><h3>Quality Assurance</h3><p>Every shipment tested by SGS Bangladesh. Full compliance with buyer specifications and food safety standards.</p></div>
+    <div class="ex reveal"><h3>Flexible Packaging</h3><p>Flexitank, drums, and PP oven bags. Private labeling and custom packaging available on request.</p></div>
+    <div class="ex reveal"><h3>End-to-End Service</h3><p>From proforma invoice to final shipment — C&amp;F coordination, freight booking, and regulatory compliance.</p></div>
   </div>
 </section>
 
@@ -1322,25 +1379,26 @@ h1, h2, h3, h4 {
         <div class="cd"><div class="cd-label">Head Office</div><div class="cd-val">Dhaka, Bangladesh</div></div>
         <div class="cd"><div class="cd-label">Port Office</div><div class="cd-val">Chattogram, Bangladesh</div></div>
         <div class="cd"><div class="cd-label">Factory</div><div class="cd-val">Ullapara, Sirajgonj, Bangladesh</div></div>
-        <div class="cd"><div class="cd-label">Email</div><div class="cd-val">export@shufola.com</div></div>
+        <div class="cd"><div class="cd-label">Email</div><div class="cd-val"><a href="mailto:export@shufola.com" style="color:inherit">export@shufola.com</a></div></div>
       </div>
     </div>
     <form action="#" class="c-form reveal" onsubmit="event.preventDefault(); this.querySelector('.f-btn').textContent = 'Thanks — we\'ll respond within 24h';">
-      <div class="fr"><div class="ff"><label>Full Name</label><input type="text" placeholder="Your name" required></div><div class="ff"><label>Company</label><input type="text" placeholder="Company name"></div></div>
-      <div class="fr"><div class="ff"><label>Email</label><input type="email" placeholder="email@company.com" required></div><div class="ff"><label>Country</label><input type="text" placeholder="Your country"></div></div>
-      <div class="ff"><label>Product Interest</label><select><option value="">Select a product...</option><option>Crude Sesame Oil</option><option>Refined Sesame Oil</option><option>Brown Sesame Seeds (Double Skin)</option><option>Black Sesame Seeds (Double Skin)</option><option>Yellow Sesame Seeds (Double Skin)</option><option>White Mountain Seeds (Single Skin)</option><option>Black Mountain Seeds (Single Skin)</option></select></div>
-      <div class="ff"><label>Message</label><textarea placeholder="Volume, specifications, delivery terms..."></textarea></div>
+      <div class="fr"><div class="ff"><label for="f-name">Full Name</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div><div class="ff"><label for="f-company">Company</label><input id="f-company" name="company" type="text" placeholder="Company name"></div></div>
+      <div class="fr"><div class="ff"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="email@company.com" required></div><div class="ff"><label for="f-country">Country</label><input id="f-country" name="country" type="text" placeholder="Your country"></div></div>
+      <div class="ff"><label for="f-product">Product Interest</label><select id="f-product" name="product"><option value="">Select a product...</option><option>Crude Sesame Oil</option><option>Refined Sesame Oil</option><option>Brown Sesame Seeds (Double Skin)</option><option>Black Sesame Seeds (Double Skin)</option><option>Yellow Sesame Seeds (Double Skin)</option><option>White Mountain Seeds (Single Skin)</option><option>Black Mountain Seeds (Single Skin)</option></select></div>
+      <div class="ff"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="Volume, specifications, delivery terms..."></textarea></div>
       <button class="f-btn" type="submit">Send Inquiry</button>
     </form>
   </div>
 </div></section>
+</main>
 
 <footer class="footer"><div class="footer-inner">
   <div class="footer-grid">
-    <div><div class="f-brand"><img src="content/assets/shufola-logo-400.webp" alt="Shufola Multi Products Ltd" width="400" height="520" loading="lazy" decoding="async"></div><p class="f-desc">Shufola Multi Products Ltd — Bangladesh's dedicated sesame oil manufacturer and exporter. Trusted by international buyers for consistent quality and reliable supply.</p></div>
-    <div class="footer-col"><h4>Oil Products</h4><a href="#products">Crude Sesame Oil</a><a href="#products">Refined Sesame Oil</a></div>
-    <div class="footer-col"><h4>Sesame Seeds</h4><a href="#products">Brown Seeds</a><a href="#products">Black Seeds</a><a href="#products">Yellow Seeds</a><a href="#products">Mountain Seeds</a></div>
-    <div class="footer-col"><h4>Company</h4><a href="#about">About</a><a href="#process">Process</a><a href="#export">Export</a><a href="#contact">Contact</a></div>
+    <div><div class="f-brand"><img src="content/img/shufola-logo-h220.webp" alt="Shufola Multi Products Ltd" width="157" height="220" loading="lazy" decoding="async"></div><p class="f-desc">Shufola Multi Products Ltd — Bangladesh's dedicated sesame oil manufacturer and exporter. Trusted by international buyers for consistent quality and reliable supply.</p></div>
+    <div class="footer-col"><h2>Oil Products</h2><a href="#products">Crude Sesame Oil</a><a href="#products">Refined Sesame Oil</a></div>
+    <div class="footer-col"><h2>Sesame Seeds</h2><a href="#products">Brown Seeds</a><a href="#products">Black Seeds</a><a href="#products">Yellow Seeds</a><a href="#products">Mountain Seeds</a></div>
+    <div class="footer-col"><h2>Company</h2><a href="#about">About</a><a href="#process">Process</a><a href="#export">Export</a><a href="#contact">Contact</a></div>
   </div>
   <div class="footer-bottom"><span>&copy; 2026 Shufola Multi Products Ltd</span><span>Dhaka · Chattogram · Ullapara</span></div>
 </div></footer>

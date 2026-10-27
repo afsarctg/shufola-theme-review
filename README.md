@@ -3,7 +3,7 @@
 Static marketing site for Shufola Multi Products Ltd, a Bangladesh sesame oil manufacturer and exporter, plus the theme mockups it was chosen from.
 
 ## Status
-- Last commit: 2026-04-23 ("Wire YouTube facility-tour video as click-to-play lite-embed").
+- 2026-10-27: perf/a11y fix (branch `tg/fix-perf-a11y`): self-hosted fonts, responsive WebP+JPEG images, LCP preload, AA contrast, spec sheets page. Local Lighthouse mobile: perf 99, a11y 100, LCP 2.0 s, CLS 0 (was perf 69, a11y 90, LCP 8.8 s on shufola.org).
 - Live theme: V1 Wabi-sabi (switched from V2 monochrome on 2026-04-23).
 - Served as a static site via GitHub Pages with a custom domain (see `CNAME`).
 
@@ -16,15 +16,17 @@ No build step, no dependencies. Plain HTML/CSS.
 ```bash
 python3 -m http.server 8000   # from the repo root, then open http://localhost:8000/
 ```
-Opening `index.html` directly in a browser also works (fonts load from Google Fonts).
+Opening `index.html` directly in a browser also works (fonts are self-hosted in `content/fonts/`).
 
 ## Repo map
 ```
 index.html                     production home page
-products/                      production product pages (crude-sesame-oil.html)
-content/assets/                web-ready images (WebP), logos, favicons
+products/                      crude-sesame-oil.html + specifications.html (spec sheets, verbatim from the client's Seed & Oil Specifications docx)
+content/img/                   production images: responsive WebP + JPEG (<name>-<width>.webp/.jpg), built from user-docs/ originals with sharp
+content/fonts/                 self-hosted Cormorant + Karla (latin, variable woff2, SIL OFL)
+content/assets/                older single-size WebP (still used by mockups/), logos, favicons
 content/common-head.html       shared <head> snippet
-content/fonts.css              font declarations
+content/fonts.css              Google Fonts import for the mockups only (production pages do not load it)
 content/data.json              site content data
 content/assets-inventory.md    photo catalogue and slot mapping
 content/shot-list.md           photography briefs for missing shots
