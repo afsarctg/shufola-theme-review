@@ -64,7 +64,7 @@
     {"num": "02", "title": "Cleaning & Drying", "body": "Multi-stage mechanical cleaning followed by drying to optimal moisture levels for quality preservation."},
     {"num": "03", "title": "Oil Crushing", "body": "Selected seeds crushed to extract crude sesame oil, preserving natural aroma and nutrients."},
     {"num": "04", "title": "Quality Testing", "body": "SGS-certified laboratory testing for acidity, moisture, color, and purity."},
-    {"num": "05", "title": "Pack & Ship", "body": "Packed in flexitank, drums, or PP oven bags. Full export documentation from LC to Bill of Lading."}
+    {"num": "05", "title": "Pack & Ship", "body": "Packed in flexitank, drums, or PP woven bags. Full export documentation from LC to Bill of Lading."}
   ],
   "certifications": [
     {"id": "sgs", "label": "SGS Tested"},
@@ -78,7 +78,7 @@
     {"id": "shipping", "title": "Shipping", "body": "Partnerships with major shipping lines. Flexitank for oil, standard containers for seeds. Direct access to Chattogram port."},
     {"id": "banking", "title": "Banking & LC", "body": "Established banking relationships. Expert LC negotiation, amendment handling, and compliance documentation."},
     {"id": "qa", "title": "Quality Assurance", "body": "Every shipment tested by SGS Bangladesh. Full compliance with buyer specifications and food safety standards."},
-    {"id": "packaging", "title": "Flexible Packaging", "body": "Flexitank, drums, and PP oven bags. Private labeling and custom packaging available on request."},
+    {"id": "packaging", "title": "Flexible Packaging", "body": "Flexitank, drums, and PP woven bags. Private labeling and custom packaging available on request."},
     {"id": "service", "title": "End-to-End Service", "body": "From proforma invoice to final shipment — C&F coordination, freight booking, and regulatory compliance."}
   ],
   "footer": {
