@@ -8,6 +8,9 @@ Static marketing site for Shufola Multi Products Ltd, a Bangladesh sesame oil ma
 - Live theme: V1 Wabi-sabi (switched from V2 monochrome on 2026-04-23).
 - Served as a static site via GitHub Pages with a custom domain (see `CNAME`).
 
+- 2026-12-19: banner removed and "PP woven bags" corrected on the LIVE site (`main`, GitHub Pages). This finished version is on a hidden Cloudflare preview:
+  https://preview.shufola-site.pages.dev (project `shufola-site`). Build: `python3 stage.py <empty-folder> preview|live`, then `npx wrangler pages deploy <folder> --project-name shufola-site --branch preview|main`.
+
 ## What / why
 A B2B site for international buyers (refineries, food manufacturers, importers). Primary goal: product inquiry.
 Design direction came from an industry scan: sesame exporters have no premium web presence, so the site borrows from premium olive oil, spice and coffee brands. Four themes were mocked up for client review; V1 was chosen.
